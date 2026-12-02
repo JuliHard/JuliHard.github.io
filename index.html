@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Julianna J. Harden | Plant Biology PhD Student, Cornell</title>
   <meta name="description" content="Julianna J. Harden is a PhD student in Plant Biology at Cornell University studying the endophytic fungi of Theobroma cacao and its wild relatives." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <link rel="icon" href="images/illustrations/pod-icon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -34,222 +34,286 @@
   <main>
     <!-- ============ HERO ============ -->
     <section class="hero section">
+      <!-- Square photo panel: 1 headshot + 2 field photos.
+           Upload your field photos as images/field-1.jpg and images/field-2.jpg
+           (or change the file names below). -->
+      <div class="hero-panel">
+        <div class="panel-wrap">
+          <div class="photo-panel">
+            <div class="ph ph-main" data-label="Headshot · images/headshot.jpg">
+              <img src="images/headshot.jpg" alt="Julianna J. Harden on the Cornell campus"
+                   onerror="this.parentNode.classList.add('missing');this.remove()" />
+            </div>
+            <div class="ph" data-label="Field photo · images/field-1.jpg">
+              <img src="images/field-1.jpg" alt="Julianna doing fieldwork"
+                   onerror="this.parentNode.classList.add('missing');this.remove()" />
+            </div>
+            <div class="ph" data-label="Field photo · images/field-2.jpg">
+              <img src="images/field-2.jpg" alt="Julianna in the field"
+                   onerror="this.parentNode.classList.add('missing');this.remove()" />
+            </div>
+          </div>
+          <img class="panel-pod" src="images/illustrations/pod-icon.svg" alt="" aria-hidden="true" />
+          <div class="field-label">
+            <small>Specimen label</small>
+            <strong>Julianna J. Harden</strong>
+            PhD Student, Plant Biology<br />Specht Lab · Cornell University
+          </div>
+        </div>
+      </div>
+
       <div class="hero-copy">
         <p class="eyebrow">Mycology · Plant–Microbe Interactions · Agroforestry</p>
         <h1>The hidden fungal life of <em>cacao</em>.</h1>
+        <div class="g-rule"></div>
         <p class="hero-text">
           I study the fungi that live inside <i>Theobroma cacao</i> and its wild relatives — how diverse they are,
           what they do for their host, and how they shape a tree's resistance to disease in tropical agroforestry systems.
         </p>
         <div class="hero-actions">
-          <a class="button" href="#research">Explore research</a>
+          <a class="button" href="#research">Explore my research</a>
           <a class="text-link" href="photography.html">Photography &amp; field notes →</a>
         </div>
-      </div>
-
-      <div class="hero-panel">
-        <div class="hero-arch">
-          <img src="images/headshot.jpg" alt="Julianna J. Harden on the Cornell campus" />
-          <span class="hero-caption">
-            <strong>Julianna J. Harden</strong>
-            <span>PhD Student · Plant Biology · Cornell University</span>
-          </span>
+        <div class="hero-meta">
+          <span>Specht Lab</span>
+          <span>School of Integrative Plant Science</span>
+          <span>Cornell University</span>
         </div>
       </div>
     </section>
+
+    <div class="divider" aria-hidden="true"></div>
 
     <!-- ============ ABOUT ============ -->
-    <section id="about" class="section split-section reveal">
-      <div>
-        <p class="eyebrow">About</p>
-        <h2>Fungi, forests, and the people who grow <em>cacao</em>.</h2>
-        <ul class="fact-list">
-          <li><span>Program</span><span>PhD, Plant Biology — School of Integrative Plant Science</span></li>
-          <li><span>Lab</span><span>Specht Lab, Section of Plant Biology</span></li>
-          <li><span>Institution</span><span>Cornell University</span></li>
-          <li><span>Focus</span><span>Endophytic fungi of <i>Theobroma cacao</i></span></li>
-        </ul>
-      </div>
-      <div class="prose">
-        <p>
-          Hello! I am Julianna Harden, a PhD student in Plant Biology at Cornell University (Specht Lab), where I am
-          interested in characterizing the endophytic fungal diversity associated with the culturally and agriculturally
-          significant tropical tree, <i>Theobroma cacao</i>, and its wild relatives. Additionally, I am interested in
-          investigating the functional roles of the fungal communities in relation to host plant health (e.g., plant
-          growth and susceptibility to fungal pathogens).
-        </p>
-        <p>
-          My research seeks to address the association between fungal diversity and <i>Theobroma cacao</i>’s
-          susceptibility to pathogenic fungi to promote its success in agroforestry systems in the tropics. In addition
-          to the intellectual insights, my research incorporates a strong social element, focusing on how
-          cacao-producing communities recognize and manage fungal diseases.
-        </p>
-        <div class="hero-actions" style="margin-top:28px">
-          <a class="button" href="#cv">Curriculum Vitae</a>
-          <a class="text-link" href="#contact">Get in touch →</a>
+    <section id="about" class="section reveal">
+      <p class="eyebrow"><b>01</b>About</p>
+      <h2>Fungi, forests, and the people who grow <em>cacao</em>.</h2>
+      <div class="g-rule"></div>
+      <div class="about-grid">
+        <div class="prose">
+          <p>
+            Hello! I am Julianna Harden, a PhD student in Plant Biology at Cornell University (Specht Lab), where I am
+            interested in characterizing the endophytic fungal diversity associated with the culturally and agriculturally
+            significant tropical tree, <i>Theobroma cacao</i>, and its wild relatives. Additionally, I am interested in
+            investigating the functional roles of the fungal communities in relation to host plant health (e.g., plant
+            growth and susceptibility to fungal pathogens).
+          </p>
+          <p>
+            My research seeks to address the association between fungal diversity and <i>Theobroma cacao</i>’s
+            susceptibility to pathogenic fungi to promote its success in agroforestry systems in the tropics. In addition
+            to the intellectual insights, my research incorporates a strong social element, focusing on how
+            cacao-producing communities recognize and manage fungal diseases.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#cv">Curriculum Vitae</a>
+            <a class="button button-secondary" href="#contact">Contact</a>
+          </div>
         </div>
+        <aside class="glance">
+          <h3>At a glance</h3>
+          <ul class="fact-list">
+            <li><span>Program</span><span>PhD, Plant Biology — School of Integrative Plant Science</span></li>
+            <li><span>Lab</span><span>Specht Lab, Section of Plant Biology</span></li>
+            <li><span>Institution</span><span>Cornell University</span></li>
+            <li><span>Study system</span><span><i>Theobroma cacao</i> &amp; wild relatives</span></li>
+            <li><span>Interests</span><span>Fungal endophytes · plant pathology · agroforestry · ethnobotany</span></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
-    <!-- ============ RESEARCH ============ -->
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- ============ RESEARCH (illustrated plates) ============ -->
     <section id="research" class="section reveal">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Selected Research</p>
+          <p class="eyebrow"><b>02</b>Research</p>
           <h2>Current projects</h2>
         </div>
       </div>
 
-      <div class="project-grid">
-        <!-- To use a photo: replace the placeholder div with
-             <div class="project-image"><img src="images/research/your-photo.jpg" alt="..."></div> -->
-        <article class="project-card">
-          <div class="project-image placeholder-image">Add photo · images/research/</div>
-          <div class="project-copy">
-            <p class="project-number">01</p>
+      <div class="plates">
+        <article class="plate">
+          <figure class="plate-fig">
+            <div class="plate-art">
+              <span class="plate-no">Plate I</span>
+              <img src="images/illustrations/endophytes.svg" alt="Illustration: fungal hyphae growing between leaf cells, seen through a microscope" />
+            </div>
+            <figcaption><b>Fig. 1</b>Fungal endophyte hyphae (red-brown) growing between the leaf cells of their host.</figcaption>
+          </figure>
+          <div class="plate-copy">
+            <span class="plate-num">01</span>
             <h3>Endophytic fungal diversity in <i>Theobroma cacao</i> and its wild relatives.</h3>
-            <p>Characterizing the fungal communities living inside cacao and related species, and how that diversity varies across hosts and landscapes.</p>
+            <p>Characterizing the fungal communities that live inside cacao and related species without causing disease,
+              and how that hidden diversity varies across hosts, tissues, and landscapes.</p>
+            <div class="tag-row"><span class="tag">Fungal endophytes</span><span class="tag">Community ecology</span><span class="tag">Sequencing</span></div>
           </div>
         </article>
 
-        <article class="project-card">
-          <div class="project-image placeholder-image">Add photo · images/research/</div>
-          <div class="project-copy">
-            <p class="project-number">02</p>
+        <article class="plate">
+          <figure class="plate-fig">
+            <div class="plate-art">
+              <span class="plate-no">Plate II</span>
+              <img src="images/illustrations/cacao-pod.svg" alt="Illustration: a ripe cacao pod and its cross-section showing the beans" />
+            </div>
+            <figcaption><b>Fig. 2</b>A ripe cacao pod and its cross-section, showing seeds (cacao beans) in their pulp.</figcaption>
+          </figure>
+          <div class="plate-copy">
+            <span class="plate-num">02</span>
             <h3>Fungal communities and host plant health.</h3>
-            <p>Investigating the functional roles of endophytes in plant growth and in cacao's susceptibility to fungal pathogens.</p>
+            <p>Investigating the functional roles of endophytes in plant growth and in cacao's susceptibility to
+              fungal pathogens, the diseases that threaten pods and harvests across the tropics.</p>
+            <div class="tag-row"><span class="tag">Plant–microbe interactions</span><span class="tag">Plant pathology</span></div>
           </div>
         </article>
 
-        <article class="project-card">
-          <div class="project-image placeholder-image">Add photo · images/research/</div>
-          <div class="project-copy">
-            <p class="project-number">03</p>
+        <article class="plate">
+          <figure class="plate-fig">
+            <div class="plate-art">
+              <span class="plate-no">Plate III</span>
+              <img src="images/illustrations/cacao-tree.svg" alt="Illustration: a cacao tree with pods growing directly from its trunk" />
+            </div>
+            <figcaption><b>Fig. 3</b><i>Theobroma cacao</i>. Pods and flowers grow directly from the trunk and older branches (cauliflory).</figcaption>
+          </figure>
+          <div class="plate-copy">
+            <span class="plate-num">03</span>
             <h3>How cacao-producing communities manage fungal disease.</h3>
-            <p>Bringing farmers' knowledge into the science — how growers recognize, name, and manage fungal diseases in tropical agroforestry systems.</p>
+            <p>Bringing growers' knowledge into the science: how cacao-producing communities recognize, name, and
+              manage fungal diseases in tropical agroforestry systems.</p>
+            <div class="tag-row"><span class="tag">Agroforestry</span><span class="tag">Ethnobotany</span><span class="tag">Community engagement</span></div>
           </div>
         </article>
       </div>
     </section>
 
+    <div class="divider" aria-hidden="true"></div>
+
     <!-- ============ PHOTOGRAPHY / iNATURALIST PREVIEW ============ -->
-    <section id="photography" class="section band">
+    <section id="photography" class="section reveal">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Photography · iNaturalist</p>
-          <h2>Photography &amp; <em>field observations</em>.</h2>
+          <p class="eyebrow"><b>03</b>Photography · Field Notes</p>
+          <h2>From the field notebook</h2>
           <p class="section-intro">
-            A live feed from my iNaturalist — <span id="inat-total">hundreds of</span> observations of plants, fungi,
-            and everything else I stop to photograph in the field.
+            Recent finds from my iNaturalist — <span id="inat-total">hundreds of</span> observations of plants, fungi,
+            and everything else I stop to photograph.
           </p>
         </div>
         <a class="button button-secondary" href="photography.html">Explore the gallery</a>
       </div>
 
-      <div id="home-inat-gallery" class="inat-grid inat-grid-home" aria-live="polite">
+      <div id="home-inat-gallery" class="inat-grid inat-mosaic" aria-live="polite">
         <div class="gallery-placeholder">Loading recent observations…</div>
       </div>
     </section>
 
+    <div class="divider" aria-hidden="true"></div>
+
     <!-- ============ PUBLICATIONS ============ -->
-    <section id="publications" class="section publication-section reveal">
-      <div class="sticky-col">
-        <p class="eyebrow">Publications</p>
-        <h2>Recent work</h2>
-        <p class="section-intro" style="font-size:1rem">Peer-reviewed articles and preprints. A full, up-to-date list lives on Google Scholar.</p>
-        <a class="button button-secondary" style="margin-top:12px" href="https://scholar.google.com/citations?user=WgGlcoYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
-      </div>
-      <ul id="publication-list" class="publication-list"></ul>
-    </section>
-
-    <!-- ============ TEACHING ============ -->
-    <section id="teaching" class="section split-section reveal">
-      <div>
-        <p class="eyebrow">Teaching</p>
-        <h2>In the classroom</h2>
-        <p class="section-intro" style="font-size:1rem">
-          I have served as instructor of record and teaching assistant for the following courses at Cornell University.
-          Syllabi and course materials are available upon request.
-        </p>
-      </div>
-      <div>
-        <div class="course-group">
-          <h3>Instructor of Record</h3>
-          <div class="course-grid">
-            <div class="course-card">
-              <div class="course-name">Course Name Here</div>
-              <div class="course-meta">Undergraduate · Fall 20XX</div>
-            </div>
-            <div class="course-card">
-              <div class="course-name">Another Course Title</div>
-              <div class="course-meta">Graduate · Spring 20XX</div>
-            </div>
-          </div>
-        </div>
-        <div class="course-group">
-          <h3>Teaching Assistant</h3>
-          <div class="course-grid">
-            <div class="course-card">
-              <div class="course-name">Introduction to [Your Field]</div>
-              <div class="course-meta">Instructor: Prof. Name · Fall 20XX</div>
-            </div>
-            <div class="course-card">
-              <div class="course-name">Research Methods</div>
-              <div class="course-meta">Instructor: Prof. Name · Spring 20XX</div>
-            </div>
-            <div class="course-card">
-              <div class="course-name">Advanced Seminar in [Topic]</div>
-              <div class="course-meta">Instructor: Prof. Name · Fall 20XX</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ BLOG ============ -->
-    <section id="blog" class="section reveal" style="border-top:1px solid var(--line)">
+    <section id="publications" class="section reveal">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Blog</p>
+          <p class="eyebrow"><b>04</b>Publications</p>
+          <h2>Peer-reviewed work &amp; preprints</h2>
+        </div>
+        <a class="button button-secondary" href="https://scholar.google.com/citations?user=WgGlcoYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+      </div>
+      <ol id="publication-list" class="pub-list"></ol>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- ============ TEACHING ============ -->
+    <section id="teaching" class="section reveal">
+      <p class="eyebrow"><b>05</b>Teaching</p>
+      <h2>In the classroom</h2>
+      <div class="g-rule"></div>
+      <p class="section-intro" style="margin-bottom:36px">
+        I have served as instructor of record and teaching assistant for the following courses at Cornell University.
+        Syllabi and course materials are available upon request.
+      </p>
+      <div class="course-group">
+        <h3>Instructor of Record</h3>
+        <div class="course-grid">
+          <div class="course-card">
+            <div class="course-name">Course Name Here</div>
+            <div class="course-meta">Undergraduate · Fall 20XX</div>
+          </div>
+          <div class="course-card">
+            <div class="course-name">Another Course Title</div>
+            <div class="course-meta">Graduate · Spring 20XX</div>
+          </div>
+        </div>
+      </div>
+      <div class="course-group">
+        <h3>Teaching Assistant</h3>
+        <div class="course-grid">
+          <div class="course-card">
+            <div class="course-name">Introduction to [Your Field]</div>
+            <div class="course-meta">Instructor: Prof. Name · Fall 20XX</div>
+          </div>
+          <div class="course-card">
+            <div class="course-name">Research Methods</div>
+            <div class="course-meta">Instructor: Prof. Name · Spring 20XX</div>
+          </div>
+          <div class="course-card">
+            <div class="course-name">Advanced Seminar in [Topic]</div>
+            <div class="course-meta">Instructor: Prof. Name · Fall 20XX</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- ============ BLOG ============ -->
+    <section id="blog" class="section reveal">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><b>06</b>Blog</p>
           <h2>Notes from the lab &amp; field</h2>
           <p class="section-intro">Occasional writing on research, methods, academic life, and whatever else I'm thinking about.</p>
         </div>
         <a class="button button-secondary" href="blog.html">All posts</a>
       </div>
-      <div id="post-grid" class="post-grid"></div>
+      <ul id="post-preview" class="post-list"></ul>
     </section>
 
-    <!-- ============ CONTACT + CV ============ -->
-    <section id="cv" class="section contact-section reveal">
-      <div id="contact">
-        <p class="eyebrow">Contact</p>
-        <h2>Let's talk fungi, cacao, and collaboration.</h2>
-        <p>For research collaborations, speaking, outreach, or questions about my work, email is the best way to reach me.</p>
-        <div class="contact-actions">
-          <a class="button" href="mailto:jjh374@cornell.edu">Email me</a>
+    <!-- ============ CONTACT + CV (dark band) ============ -->
+    <section id="cv" class="contact-band">
+      <img class="contact-sprig" src="images/illustrations/cacao-sprig.svg" alt="" aria-hidden="true" />
+      <div class="section contact-inner">
+        <div id="contact">
+          <p class="eyebrow"><b>07</b>Contact</p>
+          <h2>Let's talk fungi, cacao, <em>and collaboration</em>.</h2>
+          <p>For research collaborations, speaking, outreach, or questions about my work, email is the best way to reach me.</p>
+          <div class="contact-actions">
+            <a class="button button-gold" href="mailto:jjh374@cornell.edu">Email me</a>
+          </div>
+          <ul class="social-list">
+            <li><a href="https://github.com/JuliHard" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://scholar.google.com/citations?user=WgGlcoYAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a></li>
+            <li><a href="https://orcid.org/0009-0006-2203-0958" target="_blank" rel="noopener">ORCID</a></li>
+            <li><a href="https://www.inaturalist.org/people/julianna_harden" target="_blank" rel="noopener">iNaturalist</a></li>
+            <li><a href="https://bsky.app/profile/jharden.bsky.social" target="_blank" rel="noopener">Bluesky</a></li>
+            <li><a href="https://www.tiktok.com/@jlnnhrdn" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
         </div>
-        <ul class="social-list">
-          <li><a href="https://github.com/JuliHard" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://scholar.google.com/citations?user=WgGlcoYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
-          <li><a href="https://orcid.org/0009-0006-2203-0958" target="_blank" rel="noopener">ORCID</a></li>
-          <li><a href="https://www.inaturalist.org/people/julianna_harden" target="_blank" rel="noopener">iNaturalist</a></li>
-          <li><a href="https://bsky.app/profile/jharden.bsky.social" target="_blank" rel="noopener">Bluesky</a></li>
-          <li><a href="https://www.tiktok.com/@jlnnhrdn" target="_blank" rel="noopener">TikTok</a></li>
-        </ul>
-      </div>
-      <div class="cv-card">
-        <p class="eyebrow">Download</p>
-        <h3>Curriculum Vitae</h3>
-        <p>My full CV, including education, research experience, presentations, and service. Last updated [Month Year].</p>
-        <div class="contact-actions" style="margin-top:20px">
-          <a class="button button-gold" href="cv.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        <div class="cv-card">
+          <p class="eyebrow">Download</p>
+          <h3>Curriculum Vitae</h3>
+          <p>My full CV, including education, research experience, presentations, and service. Last updated [Month Year].</p>
+          <div class="contact-actions" style="margin-top:18px">
+            <a class="button" href="cv.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>© <span data-year>2026</span> Julianna J. Harden · Cornell University</span>
+    <span>© <span data-year>2026</span> Julianna J. Harden · Cornell University · Illustrations of <i>Theobroma cacao</i> &amp; fungal endophytes</span>
     <div>
       <a href="mailto:jjh374@cornell.edu">Email</a>
       <a href="https://www.inaturalist.org/people/julianna_harden" target="_blank" rel="noopener">iNaturalist</a>

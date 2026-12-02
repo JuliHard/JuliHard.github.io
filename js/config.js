@@ -9,7 +9,7 @@ const SITE_CONFIG = {
   inatStartDate: "",
 
   // How many observations to show in the homepage strip
-  homeObservationCount: 8,
+  homeObservationCount: 9,   // 9 fills the mosaic (1 large + 8 small)
 
   // Google Scholar profile (used as a fallback link for publications)
   scholarUrl: "https://scholar.google.com/citations?user=WgGlcoYAAAAJ&hl=en",

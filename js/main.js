@@ -122,33 +122,47 @@ document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new D
 
   list.innerHTML = PUBLICATIONS.map((pub) => {
     const href = pub.url || scholar;
+    const year = pub.year ? `<span class="tag tag-gold">${escapeHTML(pub.year)}</span>` : "";
     const cited = pub.cited && pub.cited !== "0"
-      ? `<span class="pub-cited">Cited by ${escapeHTML(pub.cited)}</span>` : "";
+      ? `<span class="tag">Cited by ${escapeHTML(pub.cited)}</span>` : "";
     return `
-      <li class="publication-item">
-        <span class="pub-year">${escapeHTML(pub.year)}</span>
+      <li class="pub-entry">
         <div>
           <h3>${escapeHTML(pub.title)}</h3>
           <p>${highlight(pub.authors)}</p>
           <p class="pub-venue">${escapeHTML(pub.venue)}</p>
-          ${cited}
+          <div class="tag-row">${year}${cited}</div>
         </div>
-        <a href="${escapeHTML(href)}" target="_blank" rel="noopener" aria-label="Open publication">↗</a>
+        <a class="tag tag-sage pub-go" href="${escapeHTML(href)}" target="_blank" rel="noopener">${pub.url ? "Read" : "Scholar"} ↗</a>
       </li>`;
   }).join("");
 })();
 
-/* ---------- Blog: homepage preview ---------- */
+/* ---------- Blog rows (shared by home preview + blog page) ---------- */
+function postRowHTML(p, href) {
+  return `
+    <li>
+      <a class="post-row" href="${href}">
+        <div class="date-block">
+          <span class="m">${escapeHTML(p.month)}</span>
+          <span class="d">${escapeHTML(p.day)}</span>
+          <span class="y">${escapeHTML(p.year)}</span>
+        </div>
+        <div>
+          <h3>${escapeHTML(p.title)}</h3>
+          <p>${escapeHTML(p.excerpt)}</p>
+          <div class="tag-row">${p.tags.map((t) => `<span class="tag">${escapeHTML(t)}</span>`).join("")}</div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </li>`;
+}
+
 (function renderBlogPreview() {
-  const grid = document.getElementById("post-grid");
-  if (!grid || typeof POSTS === "undefined") return;
-  grid.innerHTML = POSTS.slice(0, 3).map((p) => `
-    <a class="post-card" href="blog.html#${encodeURIComponent(p.id)}">
-      <div class="post-date">${escapeHTML(p.month)} ${escapeHTML(p.day)}, ${escapeHTML(p.year)}</div>
-      <h3>${escapeHTML(p.title)}</h3>
-      <p>${escapeHTML(p.excerpt)}</p>
-      <span class="read-more">Read post →</span>
-    </a>`).join("");
+  const list = document.getElementById("post-preview");
+  if (!list || typeof POSTS === "undefined") return;
+  list.innerHTML = POSTS.slice(0, 3)
+    .map((p) => postRowHTML(p, `blog.html#${encodeURIComponent(p.id)}`)).join("");
 })();
 
 /* ---------- Blog: full page (list + single post) ---------- */
@@ -158,18 +172,7 @@ document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new D
   if (!listView || !postView || typeof POSTS === "undefined") return;
 
   const list = document.getElementById("post-list");
-  list.innerHTML = POSTS.map((p) => `
-    <li>
-      <a class="post-row" href="#${encodeURIComponent(p.id)}">
-        <div class="post-date">${escapeHTML(p.month)} ${escapeHTML(p.day)}, ${escapeHTML(p.year)}</div>
-        <div>
-          <h3>${escapeHTML(p.title)}</h3>
-          <p>${escapeHTML(p.excerpt)}</p>
-          <div class="tag-row">${p.tags.map((t) => `<span class="tag">${escapeHTML(t)}</span>`).join("")}</div>
-        </div>
-        <span class="arrow">→</span>
-      </a>
-    </li>`).join("");
+  list.innerHTML = POSTS.map((p) => postRowHTML(p, `#${encodeURIComponent(p.id)}`)).join("");
 
   function show() {
     const id = decodeURIComponent(location.hash.slice(1));
