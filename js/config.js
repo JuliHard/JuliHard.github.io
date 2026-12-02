@@ -19,6 +19,18 @@ const SITE_CONFIG = {
 };
 
 /* ----------------------------------------------------------
+   PUBLICATION CATEGORIES (the clickable tags on the Publications page)
+   "match" is any piece of the paper's title. "preprint" or
+   "peer-reviewed" is added automatically based on the journal.
+   ---------------------------------------------------------- */
+const PUBLICATION_TAGS = [
+  { match: "Costus maasiorum", tags: ["taxonomy", "new species", "Costaceae"] },
+  { match: "AVITI library prep", tags: ["genomics", "methods"] },
+  { match: "The power to resolve relationships", tags: ["phylogenomics", "population genomics"] },
+  { match: "Reference genome of Calochortus", tags: ["genomics", "reference genome", "Liliaceae"] },
+];
+
+/* ----------------------------------------------------------
    PHOTOGRAPHY
    1. Put image files in  images/photography/
       (JPGs around 2000px on the long side keep the page fast)

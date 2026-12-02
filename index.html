@@ -8,7 +8,7 @@
   <link rel="icon" href="images/illustrations/pod-icon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Red+Hat+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body data-page="home">
@@ -21,9 +21,9 @@
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <a href="#about" data-nav="about">About</a>
         <a href="#research" data-nav="research">Research</a>
-        <a href="#publications" data-nav="publications">Publications</a>
+        <a href="publications.html" data-nav="publications">Publications</a>
         <a href="#teaching" data-nav="teaching">Teaching</a>
-        <a href="#blog" data-nav="blog">Blog</a>
+        <a href="blog.html" data-nav="blog">Blog</a>
         <a href="resources.html" data-nav="resources">Resources</a>
         <a href="photography.html" data-nav="photography">Photography</a>
         <a href="#cv" data-nav="cv">CV</a>
@@ -84,12 +84,24 @@
 
     <div class="divider" aria-hidden="true"></div>
 
-    <!-- ============ ABOUT ============ -->
+    <!-- ============ ABOUT (heading left, text right) ============ -->
     <section id="about" class="section reveal">
-      <p class="eyebrow"><b>01</b>About</p>
-      <h2>Fungi, forests, and the people who grow <em>cacao</em>.</h2>
-      <div class="g-rule"></div>
-      <div class="about-grid">
+      <div class="split-about">
+        <div>
+          <p class="eyebrow"><b>01</b>About</p>
+          <h2>Fungi, forests, and the people who grow <em>cacao</em>.</h2>
+          <div class="g-rule"></div>
+          <aside class="glance">
+            <h3>At a glance</h3>
+            <ul class="fact-list">
+              <li><span>Program</span><span>PhD, Plant Biology, School of Integrative Plant Science</span></li>
+              <li><span>Lab</span><span>Specht Lab, Section of Plant Biology</span></li>
+              <li><span>Institution</span><span>Cornell University</span></li>
+              <li><span>Study system</span><span><i>Theobroma cacao</i> &amp; wild relatives</span></li>
+              <li><span>Interests</span><span>Fungal endophytes · plant pathology · agroforestry · ethnobotany</span></li>
+            </ul>
+          </aside>
+        </div>
         <div class="prose">
           <p>
             Hello! I am Julianna Harden, a PhD student in Plant Biology at Cornell University (Specht Lab), where I am
@@ -109,22 +121,12 @@
             <a class="button button-secondary" href="#contact">Contact</a>
           </div>
         </div>
-        <aside class="glance">
-          <h3>At a glance</h3>
-          <ul class="fact-list">
-            <li><span>Program</span><span>PhD, Plant Biology — School of Integrative Plant Science</span></li>
-            <li><span>Lab</span><span>Specht Lab, Section of Plant Biology</span></li>
-            <li><span>Institution</span><span>Cornell University</span></li>
-            <li><span>Study system</span><span><i>Theobroma cacao</i> &amp; wild relatives</span></li>
-            <li><span>Interests</span><span>Fungal endophytes · plant pathology · agroforestry · ethnobotany</span></li>
-          </ul>
-        </aside>
       </div>
     </section>
 
     <div class="divider" aria-hidden="true"></div>
 
-    <!-- ============ RESEARCH (illustrated plates) ============ -->
+    <!-- ============ RESEARCH (three cards, illustrated plates) ============ -->
     <section id="research" class="section reveal">
       <div class="section-heading">
         <div>
@@ -133,68 +135,55 @@
         </div>
       </div>
 
-      <div class="plates">
-        <article class="plate">
+      <div class="project-grid">
+        <article class="project-card">
           <figure class="plate-fig">
             <div class="plate-art">
               <span class="plate-no">Plate I</span>
               <img src="images/illustrations/endophytes.svg" alt="Illustration: fungal hyphae growing between leaf cells, seen through a microscope" />
             </div>
-            <figcaption><b>Fig. 1</b>Fungal endophyte hyphae (red-brown) growing between the leaf cells of their host.</figcaption>
+            <figcaption><b>Fig. 1</b>Endophyte hyphae (red-brown) growing between the leaf cells of their host.</figcaption>
           </figure>
-          <div class="plate-copy">
-            <span class="plate-num">01</span>
-            <h3>Endophytic fungal diversity in <i>Theobroma cacao</i> and its wild relatives.</h3>
-            <p>Characterizing the fungal communities that live inside cacao and related species without causing disease,
-              and how that hidden diversity varies across hosts, tissues, and landscapes.</p>
-            <div class="tag-row"><span class="tag">Fungal endophytes</span><span class="tag">Community ecology</span><span class="tag">Sequencing</span></div>
-          </div>
+          <p class="project-number">01</p>
+          <h3>Endophytic fungal diversity in <i>Theobroma cacao</i> and its wild relatives.</h3>
+          <p>Characterizing the fungal communities that live inside cacao and related species without causing disease, and how that hidden diversity varies across hosts and landscapes.</p>
+          <div class="tag-row"><span class="tag">Fungal endophytes</span><span class="tag">Community ecology</span></div>
         </article>
-
-        <article class="plate">
+        <article class="project-card">
           <figure class="plate-fig">
             <div class="plate-art">
               <span class="plate-no">Plate II</span>
               <img src="images/illustrations/cacao-pod.svg" alt="Illustration: a ripe cacao pod and its cross-section showing the beans" />
             </div>
-            <figcaption><b>Fig. 2</b>A ripe cacao pod and its cross-section, showing seeds (cacao beans) in their pulp.</figcaption>
+            <figcaption><b>Fig. 2</b>A ripe cacao pod and its cross-section, with seeds (cacao beans) in pulp.</figcaption>
           </figure>
-          <div class="plate-copy">
-            <span class="plate-num">02</span>
-            <h3>Fungal communities and host plant health.</h3>
-            <p>Investigating the functional roles of endophytes in plant growth and in cacao's susceptibility to
-              fungal pathogens, the diseases that threaten pods and harvests across the tropics.</p>
-            <div class="tag-row"><span class="tag">Plant–microbe interactions</span><span class="tag">Plant pathology</span></div>
-          </div>
+          <p class="project-number">02</p>
+          <h3>Fungal communities and host plant health.</h3>
+          <p>Investigating the functional roles of endophytes in plant growth and in cacao's susceptibility to the fungal pathogens that threaten pods and harvests.</p>
+          <div class="tag-row"><span class="tag">Plant–microbe interactions</span><span class="tag">Plant pathology</span></div>
         </article>
-
-        <article class="plate">
+        <article class="project-card">
           <figure class="plate-fig">
             <div class="plate-art">
               <span class="plate-no">Plate III</span>
               <img src="images/illustrations/cacao-tree.svg" alt="Illustration: a cacao tree with pods growing directly from its trunk" />
             </div>
-            <figcaption><b>Fig. 3</b><i>Theobroma cacao</i>. Pods and flowers grow directly from the trunk and older branches (cauliflory).</figcaption>
+            <figcaption><b>Fig. 3</b><i>Theobroma cacao</i>, with pods borne directly on the trunk (cauliflory).</figcaption>
           </figure>
-          <div class="plate-copy">
-            <span class="plate-num">03</span>
-            <h3>How cacao-producing communities manage fungal disease.</h3>
-            <p>Bringing growers' knowledge into the science: how cacao-producing communities recognize, name, and
-              manage fungal diseases in tropical agroforestry systems.</p>
-            <div class="tag-row"><span class="tag">Agroforestry</span><span class="tag">Ethnobotany</span><span class="tag">Community engagement</span></div>
-          </div>
+          <p class="project-number">03</p>
+          <h3>How cacao-producing communities manage fungal disease.</h3>
+          <p>Bringing growers' knowledge into the science: how communities recognize, name, and manage fungal diseases in tropical agroforestry systems.</p>
+          <div class="tag-row"><span class="tag">Agroforestry</span><span class="tag">Ethnobotany</span></div>
         </article>
       </div>
     </section>
 
-    <div class="divider" aria-hidden="true"></div>
-
-    <!-- ============ PHOTOGRAPHY / iNATURALIST PREVIEW ============ -->
-    <section id="photography" class="section reveal">
+    <!-- ============ PHOTOGRAPHY / iNATURALIST PREVIEW (dark band) ============ -->
+    <section id="photography" class="section band">
       <div class="section-heading">
         <div>
           <p class="eyebrow"><b>03</b>Photography · Field Notes</p>
-          <h2>From the field notebook</h2>
+          <h2>From the <em>field notebook</em></h2>
           <p class="section-intro">
             Recent finds from my iNaturalist — <span id="inat-total">hundreds of</span> observations of plants, fungi,
             and everything else I stop to photograph.
@@ -208,18 +197,17 @@
       </div>
     </section>
 
-    <div class="divider" aria-hidden="true"></div>
-
-    <!-- ============ PUBLICATIONS ============ -->
+    <!-- ============ PUBLICATIONS (selected) ============ -->
     <section id="publications" class="section reveal">
       <div class="section-heading">
         <div>
           <p class="eyebrow"><b>04</b>Publications</p>
-          <h2>Peer-reviewed work &amp; preprints</h2>
+          <h2>Selected publications</h2>
         </div>
-        <a class="button button-secondary" href="https://scholar.google.com/citations?user=WgGlcoYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+        <a class="button button-secondary" href="publications.html">All publications</a>
       </div>
-      <ol id="publication-list" class="pub-list"></ol>
+      <!-- data-limit = how many to show on the homepage -->
+      <ul id="publication-list" class="pubs" data-limit="3"></ul>
     </section>
 
     <div class="divider" aria-hidden="true"></div>
@@ -313,11 +301,14 @@
   </main>
 
   <footer class="site-footer">
-    <span>© <span data-year>2026</span> Julianna J. Harden · Cornell University · Illustrations of <i>Theobroma cacao</i> &amp; fungal endophytes</span>
+    <span>© <span data-year>2026</span> Julianna J. Harden · Cornell University · Made with cacao &amp; curiosity</span>
     <div>
       <a href="mailto:jjh374@cornell.edu">Email</a>
-      <a href="https://www.inaturalist.org/people/julianna_harden" target="_blank" rel="noopener">iNaturalist</a>
+      <a href="https://scholar.google.com/citations?user=WgGlcoYAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
       <a href="https://orcid.org/0009-0006-2203-0958" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.inaturalist.org/people/julianna_harden" target="_blank" rel="noopener">iNaturalist</a>
+      <a href="https://bsky.app/profile/jharden.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+      <a href="https://github.com/JuliHard" target="_blank" rel="noopener">GitHub</a>
     </div>
   </footer>
 

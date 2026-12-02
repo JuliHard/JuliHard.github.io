@@ -97,12 +97,21 @@ function escapeHTML(value) {
 document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
 /* ---------- Publications (from publications.js) ---------- */
+function publicationTags(pub) {
+  const rules = typeof PUBLICATION_TAGS !== "undefined" ? PUBLICATION_TAGS : [];
+  const tags = [];
+  rules.forEach((r) => {
+    if (r.match && pub.title.toLowerCase().includes(r.match.toLowerCase())) tags.push(...r.tags);
+  });
+  tags.push(/rxiv/i.test(pub.venue || "") ? "preprint" : "peer-reviewed");
+  return [...new Set(tags)];
+}
+
 (function renderPublications() {
   const list = document.getElementById("publication-list");
   if (!list) return;
 
   const scholar = (typeof SITE_CONFIG !== "undefined" && SITE_CONFIG.scholarUrl) || "#";
-
   if (typeof PUBLICATIONS === "undefined" || !PUBLICATIONS.length) {
     list.innerHTML = `<li class="status-note">Publications will appear here once
       <code>publications.js</code> is generated. Meanwhile, see
@@ -120,22 +129,60 @@ document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new D
     return safe;
   };
 
-  list.innerHTML = PUBLICATIONS.map((pub) => {
+  const limit = Number(list.dataset.limit) || PUBLICATIONS.length;
+  const filters = document.getElementById("pub-filters");
+  const count = document.getElementById("pub-count");
+  const pubs = PUBLICATIONS.slice(0, limit).map((p) => ({ ...p, tags: publicationTags(p) }));
+
+  list.innerHTML = pubs.map((pub) => {
     const href = pub.url || scholar;
-    const year = pub.year ? `<span class="tag tag-gold">${escapeHTML(pub.year)}</span>` : "";
     const cited = pub.cited && pub.cited !== "0"
-      ? `<span class="tag">Cited by ${escapeHTML(pub.cited)}</span>` : "";
+      ? `<div class="pub-cited">Cited by ${escapeHTML(pub.cited)}</div>` : "";
+    const tagEls = pub.tags.map((t) => filters
+      ? `<button type="button" class="tag" data-tag="${escapeHTML(t)}">${escapeHTML(t)}</button>`
+      : `<span class="tag">${escapeHTML(t)}</span>`).join("");
     return `
-      <li class="pub-entry">
+      <li class="pub-row" data-tags="${escapeHTML(pub.tags.join("|"))}">
         <div>
-          <h3>${escapeHTML(pub.title)}</h3>
-          <p>${highlight(pub.authors)}</p>
-          <p class="pub-venue">${escapeHTML(pub.venue)}</p>
-          <div class="tag-row">${year}${cited}</div>
+          <h3><a href="${escapeHTML(href)}" target="_blank" rel="noopener">${escapeHTML(pub.title)}</a></h3>
+          <div class="tag-row">${tagEls}</div>
         </div>
-        <a class="tag tag-sage pub-go" href="${escapeHTML(href)}" target="_blank" rel="noopener">${pub.url ? "Read" : "Scholar"} ↗</a>
+        <div class="pub-side">
+          <div class="pub-date">${escapeHTML(pub.year)}</div>
+          <div class="pub-authors">${highlight(pub.authors)}</div>
+          <div class="pub-venue">${escapeHTML(pub.venue)}</div>
+          ${cited}
+        </div>
       </li>`;
   }).join("");
+
+  if (!filters) return;
+
+  // Category filter bar (counts per category)
+  const counts = {};
+  pubs.forEach((p) => p.tags.forEach((t) => (counts[t] = (counts[t] || 0) + 1)));
+  const cats = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+  filters.innerHTML =
+    `<button type="button" class="tag is-active" data-tag="">All (${pubs.length})</button>` +
+    cats.map((c) => `<button type="button" class="tag" data-tag="${escapeHTML(c)}">${escapeHTML(c)} (${counts[c]})</button>`).join("");
+
+  function apply(tag) {
+    let shown = 0;
+    list.querySelectorAll(".pub-row").forEach((row) => {
+      const match = !tag || row.dataset.tags.split("|").includes(tag);
+      row.hidden = !match;
+      if (match) shown++;
+    });
+    filters.querySelectorAll(".tag").forEach((b) => b.classList.toggle("is-active", b.dataset.tag === tag));
+    count.textContent = tag ? `${shown} publication${shown === 1 ? "" : "s"} tagged “${tag}”` : "";
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button.tag[data-tag]");
+    if (!btn) return;
+    apply(btn.dataset.tag);
+    if (list.contains(btn)) filters.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
 })();
 
 /* ---------- Blog rows (shared by home preview + blog page) ---------- */
