@@ -26,7 +26,7 @@ const PUBLICATIONS = [
     "url": ""
   },
   {
-    "title": "Reference genome ofCalochortus tolmieiHook. & Arn. (Liliaceae), a cat's ear mariposa lily",
+    "title": "Reference genome of Calochortus tolmiei Hook. & Arn. (Liliaceae), a cat's ear mariposa lily",
     "authors": "JB Landis, JJ Harden, E Eifler, GL Buttelman, AI Hernández, TJ Givnish, ...",
     "venue": "G3: Genes, Genomes, Genetics 15 (3), jkaf008, 2025",
     "year": "2025",

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog | Julianna J. Harden</title>
+  <meta name="description" content="Writing by Julianna J. Harden on research, methods, and academic life." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="blog">
+
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <a class="site-name" href="./">Julianna J. Harden<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="./#about" data-nav="about">About</a>
+        <a href="./#research" data-nav="research">Research</a>
+        <a href="./#publications" data-nav="publications">Publications</a>
+        <a href="./#teaching" data-nav="teaching">Teaching</a>
+        <a href="blog.html" data-nav="blog">Blog</a>
+        <a href="resources.html" data-nav="resources">Resources</a>
+        <a href="photography.html" data-nav="photography">Photography</a>
+        <a href="./#cv" data-nav="cv">CV</a>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+    <section class="section page-hero" id="blog-index">
+      <p class="eyebrow">Blog</p>
+      <h1>Notes from the lab <em>&amp; field</em>.</h1>
+      <p class="hero-text" style="margin-bottom:48px">Occasional writing on research, methods, academic life, and whatever else I'm thinking about.</p>
+      <ul id="post-list" class="post-list"></ul>
+    </section>
+
+    <article class="section page-hero article" id="blog-post" hidden>
+      <a class="back-link" href="blog.html">← All posts</a>
+      <p class="eyebrow" id="post-eyebrow"></p>
+      <h1 id="post-title" style="font-size:clamp(2.4rem,5vw,4.2rem)"></h1>
+      <p class="post-date" id="post-date"></p>
+      <div class="prose" id="post-body" style="max-width:none"></div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span data-year>2026</span> Julianna J. Harden · Cornell University</span>
+    <div>
+      <a href="./">Home</a>
+      <a href="mailto:jjh374@cornell.edu">Email</a>
+      <a href="https://www.inaturalist.org/people/julianna_harden" target="_blank" rel="noopener">iNaturalist</a>
+      <a href="https://orcid.org/0009-0006-2203-0958" target="_blank" rel="noopener">ORCID</a>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

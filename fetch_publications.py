@@ -66,7 +66,7 @@ def fetch_all_publications():
             cited_el   = row.select_one(".gsc_a_c a")
             link_el    = row.select_one(".gsc_a_at")
 
-            title   = title_el.get_text(strip=True)   if title_el   else ""
+            title   = " ".join(title_el.get_text(" ", strip=True).split()) if title_el else ""  # keep spaces around italic names
             authors = authors_el.get_text(strip=True) if authors_el else ""
             venue   = venue_el.get_text(strip=True)   if venue_el   else ""
             year    = year_el.get_text(strip=True)    if year_el    else ""

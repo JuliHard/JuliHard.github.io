@@ -3,1007 +3,264 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Julianna J. Harden</title>
+  <title>Julianna J. Harden | Plant Biology PhD Student, Cornell</title>
+  <meta name="description" content="Julianna J. Harden is a PhD student in Plant Biology at Cornell University studying the endophytic fungi of Theobroma cacao and its wild relatives." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <script src="publications.js"></script>
-  
-  <style>
-    /* ── Tokens ─────────────────────────────────────── */
-    :root {
-      --sage:       #5c7a5e;   /* main green */
-      --sage-dk:    #3d5440;   /* dark sidebar bg */
-      --sage-md:    #4a6b4d;   /* sidebar hover */
-      --sage-lt:    #8fac91;   /* muted green text */
-      --matcha:     #7a9e7e;   /* mid tone */
-      --cream:      #f7f4ee;   /* page bg */
-      --cream-dk:   #ede9df;   /* card/border */
-      --paper:      #fdfcf9;   /* card bg */
-      --gold:       #c9a84c;   /* accent */
-      --gold-lt:    #e8d498;
-      --ink:        #2a2e24;   /* dark text */
-      --slate:      #4f5a47;   /* body text */
-      --muted:      #8a9481;
-      --link:       #3d5f3e;
-      --sidebar-w:  272px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Source Serif 4', Georgia, serif;
-      font-weight: 300;
-      font-size: 16.5px;
-      line-height: 1.78;
-      color: var(--slate);
-      background: var(--cream);
-      display: flex;
-      min-height: 100vh;
-    }
-
-    /* ═══════════════════════════════════════════════
-       SIDEBAR
-    ═══════════════════════════════════════════════ */
-    .sidebar {
-      position: fixed;
-      top: 0; left: 0;
-      width: var(--sidebar-w);
-      height: 100vh;
-      background: var(--sage-dk);
-      display: flex;
-      flex-direction: column;
-      padding: 2.5rem 1.75rem 2rem;
-      overflow-y: auto;
-      z-index: 200;
-    }
-
-    /* photo placeholder — swap for <img> */
-    .s-photo {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      border: 2.5px solid var(--gold);
-      background: var(--sage-md);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      font-weight: 600;
-      color: var(--gold);
-      flex-shrink: 0;
-      margin-bottom: 1.1rem;
-      overflow: hidden;
-    }
-    .s-photo img { width: 100%; height: 100%; object-fit: cover; }
-
-    .s-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: #fff;
-      line-height: 1.25;
-    }
-
-    /* Gold rule — signature motif */
-    .g-rule {
-      width: 2.2rem; height: 2px;
-      background: var(--gold);
-      margin: 0.65rem 0 0.7rem;
-      flex-shrink: 0;
-    }
-
-    .s-title {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.69rem;
-      font-weight: 400;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--sage-lt);
-      line-height: 1.6;
-      margin-bottom: 1.8rem;
-    }
-
-    /* Nav */
-    .s-nav { list-style: none; margin-bottom: 2rem; }
-    .s-nav li + li { margin-top: 0.1rem; }
-    .s-nav a {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #b8c8b9;
-      text-decoration: none;
-      display: block;
-      padding: 0.38rem 0.6rem;
-      border-left: 2px solid transparent;
-      transition: color 0.16s, border-color 0.16s;
-      cursor: pointer;
-    }
-    .s-nav a:hover { color: var(--gold-lt); }
-    .s-nav a.active { color: var(--gold); border-left-color: var(--gold); }
-
-    /* Social */
-    .s-social {
-      margin-top: auto;
-      padding-top: 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem 0.8rem;
-    }
-    .s-social a {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.67rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-    .s-social a:hover { color: var(--gold); }
-
-    /* ═══════════════════════════════════════════════
-       MAIN / ROUTER OUTLET
-    ═══════════════════════════════════════════════ */
-    .main {
-      margin-left: var(--sidebar-w);
-      flex: 1;
-      padding: 3.5rem 4rem 5rem;
-      max-width: 860px;
-    }
-
-    /* ── Page views (shown/hidden by JS) ─────────── */
-    .page { display: none; }
-    .page.active { display: block; }
-
-    /* ── Shared section styles ───────────────────── */
-    .eyebrow {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--sage);
-      margin-bottom: 0.45rem;
-    }
-
-    h1.page-title, h2.page-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.2;
-    }
-    h2.section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin: 2.5rem 0 1rem;
-    }
-
-    .g-rule-lg {
-      width: 3rem; height: 2px;
-      background: var(--gold);
-      margin: 0.6rem 0 1.8rem;
-    }
-
-    p { margin-bottom: 1rem; color: var(--slate); }
-    p:last-child { margin-bottom: 0; }
-    a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* ── Buttons ─────────────────────────────────── */
-    .btn {
-      display: inline-block;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      padding: 0.55rem 1.25rem;
-      text-decoration: none;
-      transition: background 0.16s, color 0.16s, border-color 0.16s;
-      margin-top: 0.75rem;
-      margin-right: 0.5rem;
-      cursor: pointer;
-    }
-    .btn-outline {
-      color: var(--sage-dk);
-      border: 1.5px solid var(--sage-dk);
-      background: transparent;
-    }
-    .btn-outline:hover { background: var(--sage-dk); color: #fff; text-decoration: none; }
-    .btn-gold {
-      background: var(--gold);
-      border: 1.5px solid var(--gold);
-      color: #fff;
-    }
-    .btn-gold:hover { background: #b5923d; border-color: #b5923d; text-decoration: none; color: #fff; }
-
-    /* ── Tags ────────────────────────────────────── */
-    .tag {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--sage-dk);
-      border: 1px solid #b0c0b1;
-      padding: 0.15rem 0.5rem;
-      text-decoration: none;
-      transition: border-color 0.14s, color 0.14s;
-      display: inline-block;
-    }
-    .tag:hover { border-color: var(--gold); color: var(--gold); text-decoration: none; }
-    .tag-gold { background: var(--gold); color: #fff !important; border-color: var(--gold) !important; }
-    .tag-sage { background: var(--sage); color: #fff !important; border-color: var(--sage) !important; }
-
-    /* ═══════════════════════════════════════════════
-        PAGE
-    ═══════════════════════════════════════════════ */
-    .-grid {
-      display: grid;
-      grid-template-columns: 1fr 200px;
-      gap: 3rem;
-      align-items: start;
-    }
-    .about-photo-lg {
-  width: 160px;
-  height: 200px;
-  background: var(--sage-md);
-  border: 2px solid var(--cream-dk);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--sage-lt);
-  font-family: 'Inter', sans-serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-align: center;
-  overflow: hidden;
-}
-.about-photo-lg img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* ═══════════════════════════════════════════════
-       PUBLICATIONS
-    ═══════════════════════════════════════════════ */
-    .pub-list { list-style: none; }
-    .pub-item {
-      padding: 1.3rem 0;
-      border-bottom: 1px solid var(--cream-dk);
-    }
-    .pub-item:first-child { border-top: 1px solid var(--cream-dk); }
-    .pub-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 0.2rem;
-    }
-    .pub-meta {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 0.15rem;
-    }
-    .pub-venue {
-      font-style: italic;
-      font-size: 0.86rem;
-      color: var(--slate);
-    }
-    .pub-links { margin-top: 0.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
-
-    /* ═══════════════════════════════════════════════
-       RESEARCH (working papers)
-    ═══════════════════════════════════════════════ */
-    .paper-item {
-      padding: 1.2rem 0 1.2rem 1.1rem;
-      border-left: 2px solid var(--cream-dk);
-      margin-bottom: 1.1rem;
-      transition: border-color 0.18s;
-    }
-    .paper-item:hover { border-left-color: var(--gold); }
-    .paper-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .paper-status {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0.2rem 0 0.4rem;
-    }
-    .paper-abstract { font-size: 0.88rem; color: var(--slate); }
-
-    /* ═══════════════════════════════════════════════
-       TEACHING
-    ═══════════════════════════════════════════════ */
-    .course-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-top: 0.5rem;
-    }
-    .course-card {
-      background: var(--paper);
-      border: 1px solid var(--cream-dk);
-      border-top: 3px solid var(--sage);
-      padding: 1rem 1.2rem;
-    }
-    .course-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 0.2rem;
-    }
-    .course-meta {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    /* ═══════════════════════════════════════════════
-       BLOG
-    ═══════════════════════════════════════════════ */
-    .blog-list { list-style: none; }
-    .blog-item {
-      display: grid;
-      grid-template-columns: 70px 1fr;
-      gap: 1.25rem;
-      padding: 1.4rem 0;
-      border-bottom: 1px solid var(--cream-dk);
-      align-items: start;
-      cursor: pointer;
-    }
-    .blog-item:first-child { border-top: 1px solid var(--cream-dk); }
-    .blog-item:hover .blog-title { color: var(--sage); }
-    .blog-date {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      text-align: center;
-      padding-top: 0.15rem;
-    }
-    .blog-date-month {
-      font-size: 0.62rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      display: block;
-    }
-    .blog-date-day {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      font-weight: 600;
-      color: var(--gold);
-      display: block;
-      line-height: 1;
-    }
-    .blog-date-year { display: block; }
-    .blog-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 0.25rem;
-      transition: color 0.15s;
-    }
-    .blog-excerpt { font-size: 0.87rem; color: var(--muted); }
-    .blog-tags { margin-top: 0.4rem; display: flex; gap: 0.4rem; flex-wrap: wrap; }
-
-    /* single post view */
-    .post-back {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--sage);
-      cursor: pointer;
-      margin-bottom: 2rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .post-back:hover { color: var(--gold); }
-    .post-body p { margin-bottom: 1.1rem; }
-    .post-body h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin: 1.8rem 0 0.6rem;
-    }
-
-    /* ═══════════════════════════════════════════════
-       RESOURCES
-    ═══════════════════════════════════════════════ */
-    .resource-section { margin-bottom: 2.5rem; }
-    .resource-section h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--cream-dk);
-    }
-    .resource-list { list-style: none; }
-    .resource-item {
-      display: flex;
-      align-items: baseline;
-      gap: 0.75rem;
-      padding: 0.55rem 0;
-      border-bottom: 1px solid #ede9df;
-    }
-    .resource-item:last-child { border-bottom: none; }
-    .resource-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      flex-shrink: 0;
-      margin-top: 0.4rem;
-    }
-    .resource-link {
-      font-weight: 400;
-      color: var(--link);
-      font-size: 0.93rem;
-    }
-    .resource-desc {
-      font-size: 0.83rem;
-      color: var(--muted);
-      margin-left: auto;
-      text-align: right;
-      max-width: 200px;
-    }
-
-    /* ═══════════════════════════════════════════════
-       FOOTER
-    ═══════════════════════════════════════════════ */
-    .site-footer {
-      margin-top: 5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--cream-dk);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    /* ═══════════════════════════════════════════════
-       MOBILE
-    ═══════════════════════════════════════════════ */
-    @media (max-width: 800px) {
-      body { flex-direction: column; }
-      .sidebar {
-        position: static;
-        width: 100%;
-        height: auto;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.75rem 1.25rem;
-        padding: 1.1rem 1.25rem;
-      }
-      .s-photo { width: 52px; height: 52px; font-size: 1rem; margin-bottom: 0; }      .s-title, .g-rule { display: none; }
-      .s-nav {
-        display: flex; flex-wrap: wrap;
-        gap: 0.1rem 0.25rem;
-        margin-bottom: 0;
-      }
-      .s-nav a { padding: 0.3rem 0.5rem; border-left: none; border-bottom: 2px solid transparent; }
-      .s-nav a.active { border-bottom-color: var(--gold); }
-      .s-social { margin-top: 0; padding-top: 0; }
-      .main { margin-left: 0; padding: 2rem 1.25rem 3rem; max-width: 100%; }
-      .about-grid { grid-template-columns: 1fr; }
-      .about--lg { max-width: 180px; }
-      .resource-desc { display: none; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body data-page="home">
 
-<!-- ════════════════════════════════════
-     SIDEBAR
-════════════════════════════════════ -->
-<aside class="sidebar">
-<div class="s-photo"><img src="JJH_Headshot.png" alt="Julianna J. Harden"></div>
-  <div class="s-name">Julianna J. Harden</div>
-  <div class="g-rule"></div>
-  <div class="s-title">
-    PhD Student<br>
-    School of Integrative Plant Science<br>
-    Section of Plant Biology<br>
-    Cornell University
+  <!-- ============ HEADER / TABS ============ -->
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <a class="site-name" href="./">Julianna J. Harden<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="#about" data-nav="about">About</a>
+        <a href="#research" data-nav="research">Research</a>
+        <a href="#publications" data-nav="publications">Publications</a>
+        <a href="#teaching" data-nav="teaching">Teaching</a>
+        <a href="#blog" data-nav="blog">Blog</a>
+        <a href="resources.html" data-nav="resources">Resources</a>
+        <a href="photography.html" data-nav="photography">Photography</a>
+        <a href="#cv" data-nav="cv">CV</a>
+      </nav>
+    </header>
   </div>
 
-  <nav>
-    <ul class="s-nav" id="s-nav">
-      <li><a data-page="about"        class="active">About</a></li>
-      <li><a data-page="research"            >Research</a></li>
-      <li><a data-page="publications"        >Publications</a></li>
-      <li><a data-page="teaching"            >Teaching</a></li>
-      <li><a data-page="blog"                >Blog</a></li>
-      <li><a data-page="resources"           >Resources</a></li>
-      <li><a data-page="cv"                  >CV</a></li>
-    </ul>
-  </nav>
-
-  <div class="s-social">
-    <a href="mailto:jjh374@cornell.edu">Email</a>
-    <a href="https://github.com/JuliHard" target="_blank">GitHub</a>
-    <a href="https://scholar.google.com/citations?user=WgGlcoYAAAAJ&hl=en" target="_blank">Scholar</a>
-    <a href="https://orcid.org/0009-0006-2203-0958" target="_blank">ORCID</a>
-    <a href="https://www.tiktok.com/@jlnnhrdn" target="_blank">TikTok</a>
-    <a href="https://bsky.app/profile/jharden.bsky.social" target="_blank">BlueSky</a>
-  </div>
-</aside>
-
-<!-- ════════════════════════════════════
-     MAIN
-════════════════════════════════════ -->
-<main class="main" id="main">
-
-  <!-- ── ABOUT ──────────────────────────────── -->
-  <div class="page active" id="page-about">
-    <div class="eyebrow">Welcome</div>
-    <h1 class="page-title">About me</h1>
-    <div class="g-rule-lg"></div>
-
-    <div class="about-grid">
-      <div>
-        <p>Hello! I am Julianna Harden, a PhD student in Plant Biology at Cornell University (Specht Lab), where I am interested in characterizing the endophytic fungal diversity associated with the culturally and agriculturally significant tropical tree, <i>Theobroma cacao</i>, and its wild relatives. Additionally, I am 
-          interested in investigating the functional roles of the fungal communities in relation to host plant health (e.g., plant growth and susceptibility to fungal pathogens). 
-         My research seeks to address the association between fungal diversity and <i>Theobroma cacao</i>’s susceptibility to pathogenic fungi to promote its success in agroforestry systems in the tropics.
-          In addition to the intellectual insights, my research incorporates a strong social element, focusing on how cacao-producing communities recognize and manage fungal diseases.</p>
-
-
-        <div class="about-photo-lg">
-
-          <img src="JJH_Headshot.png" alt="Julianna J. Harden">
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero section">
+      <div class="hero-copy">
+        <p class="eyebrow">Mycology · Plant–Microbe Interactions · Agroforestry</p>
+        <h1>The hidden fungal life of <em>cacao</em>.</h1>
+        <p class="hero-text">
+          I study the fungi that live inside <i>Theobroma cacao</i> and its wild relatives — how diverse they are,
+          what they do for their host, and how they shape a tree's resistance to disease in tropical agroforestry systems.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#research">Explore research</a>
+          <a class="text-link" href="photography.html">Photography &amp; field notes →</a>
         </div>
-   
-        
-        <a href="cv.pdf" class="btn btn-gold" target="_blank">Curriculum Vitae</a>
-        <a href="mailto:jjh374@cornell.edu" class="btn btn-outline">Contact</a>
       </div>
-     
-    </div>
 
-    <footer class="site-footer">
-      <p>© 2026 Julianna J. Harden · [University] · <a href="mailto:jjh374@cornell.edu">jjh374@cornell.edu</a></p>
-    </footer>
-  </div>
+      <div class="hero-panel">
+        <div class="hero-arch">
+          <img src="images/headshot.jpg" alt="Julianna J. Harden on the Cornell campus" />
+          <span class="hero-caption">
+            <strong>Julianna J. Harden</strong>
+            <span>PhD Student · Plant Biology · Cornell University</span>
+          </span>
+        </div>
+      </div>
+    </section>
 
-  <!-- ── PUBLICATIONS ───────────────────────── -->
-  <div class="page" id="page-publications">
-  <div class="eyebrow">Peer-reviewed</div>
-  <h1 class="page-title">Publications</h1>
-  <div class="g-rule-lg"></div>
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section split-section reveal">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>Fungi, forests, and the people who grow <em>cacao</em>.</h2>
+        <ul class="fact-list">
+          <li><span>Program</span><span>PhD, Plant Biology — School of Integrative Plant Science</span></li>
+          <li><span>Lab</span><span>Specht Lab, Section of Plant Biology</span></li>
+          <li><span>Institution</span><span>Cornell University</span></li>
+          <li><span>Focus</span><span>Endophytic fungi of <i>Theobroma cacao</i></span></li>
+        </ul>
+      </div>
+      <div class="prose">
+        <p>
+          Hello! I am Julianna Harden, a PhD student in Plant Biology at Cornell University (Specht Lab), where I am
+          interested in characterizing the endophytic fungal diversity associated with the culturally and agriculturally
+          significant tropical tree, <i>Theobroma cacao</i>, and its wild relatives. Additionally, I am interested in
+          investigating the functional roles of the fungal communities in relation to host plant health (e.g., plant
+          growth and susceptibility to fungal pathogens).
+        </p>
+        <p>
+          My research seeks to address the association between fungal diversity and <i>Theobroma cacao</i>’s
+          susceptibility to pathogenic fungi to promote its success in agroforestry systems in the tropics. In addition
+          to the intellectual insights, my research incorporates a strong social element, focusing on how
+          cacao-producing communities recognize and manage fungal diseases.
+        </p>
+        <div class="hero-actions" style="margin-top:28px">
+          <a class="button" href="#cv">Curriculum Vitae</a>
+          <a class="text-link" href="#contact">Get in touch →</a>
+        </div>
+      </div>
+    </section>
 
-  <div id="pub-loading" style="color:var(--muted);font-family:'Inter',sans-serif;font-size:0.85rem;padding:1rem 0;">
-    Loading publications…
-  </div>
-  <div id="pub-error" style="display:none;color:#b45309;font-family:'Inter',sans-serif;font-size:0.85rem;padding:1rem 0;"></div>
-  <ul class="pub-list" id="pub-list" style="display:none;"></ul>
+    <!-- ============ RESEARCH ============ -->
+    <section id="research" class="section reveal">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Selected Research</p>
+          <h2>Current projects</h2>
+        </div>
+      </div>
+
+      <div class="project-grid">
+        <!-- To use a photo: replace the placeholder div with
+             <div class="project-image"><img src="images/research/your-photo.jpg" alt="..."></div> -->
+        <article class="project-card">
+          <div class="project-image placeholder-image">Add photo · images/research/</div>
+          <div class="project-copy">
+            <p class="project-number">01</p>
+            <h3>Endophytic fungal diversity in <i>Theobroma cacao</i> and its wild relatives.</h3>
+            <p>Characterizing the fungal communities living inside cacao and related species, and how that diversity varies across hosts and landscapes.</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image placeholder-image">Add photo · images/research/</div>
+          <div class="project-copy">
+            <p class="project-number">02</p>
+            <h3>Fungal communities and host plant health.</h3>
+            <p>Investigating the functional roles of endophytes in plant growth and in cacao's susceptibility to fungal pathogens.</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image placeholder-image">Add photo · images/research/</div>
+          <div class="project-copy">
+            <p class="project-number">03</p>
+            <h3>How cacao-producing communities manage fungal disease.</h3>
+            <p>Bringing farmers' knowledge into the science — how growers recognize, name, and manage fungal diseases in tropical agroforestry systems.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PHOTOGRAPHY / iNATURALIST PREVIEW ============ -->
+    <section id="photography" class="section band">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Photography · iNaturalist</p>
+          <h2>Photography &amp; <em>field observations</em>.</h2>
+          <p class="section-intro">
+            A live feed from my iNaturalist — <span id="inat-total">hundreds of</span> observations of plants, fungi,
+            and everything else I stop to photograph in the field.
+          </p>
+        </div>
+        <a class="button button-secondary" href="photography.html">Explore the gallery</a>
+      </div>
+
+      <div id="home-inat-gallery" class="inat-grid inat-grid-home" aria-live="polite">
+        <div class="gallery-placeholder">Loading recent observations…</div>
+      </div>
+    </section>
+
+    <!-- ============ PUBLICATIONS ============ -->
+    <section id="publications" class="section publication-section reveal">
+      <div class="sticky-col">
+        <p class="eyebrow">Publications</p>
+        <h2>Recent work</h2>
+        <p class="section-intro" style="font-size:1rem">Peer-reviewed articles and preprints. A full, up-to-date list lives on Google Scholar.</p>
+        <a class="button button-secondary" style="margin-top:12px" href="https://scholar.google.com/citations?user=WgGlcoYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+      </div>
+      <ul id="publication-list" class="publication-list"></ul>
+    </section>
+
+    <!-- ============ TEACHING ============ -->
+    <section id="teaching" class="section split-section reveal">
+      <div>
+        <p class="eyebrow">Teaching</p>
+        <h2>In the classroom</h2>
+        <p class="section-intro" style="font-size:1rem">
+          I have served as instructor of record and teaching assistant for the following courses at Cornell University.
+          Syllabi and course materials are available upon request.
+        </p>
+      </div>
+      <div>
+        <div class="course-group">
+          <h3>Instructor of Record</h3>
+          <div class="course-grid">
+            <div class="course-card">
+              <div class="course-name">Course Name Here</div>
+              <div class="course-meta">Undergraduate · Fall 20XX</div>
+            </div>
+            <div class="course-card">
+              <div class="course-name">Another Course Title</div>
+              <div class="course-meta">Graduate · Spring 20XX</div>
+            </div>
+          </div>
+        </div>
+        <div class="course-group">
+          <h3>Teaching Assistant</h3>
+          <div class="course-grid">
+            <div class="course-card">
+              <div class="course-name">Introduction to [Your Field]</div>
+              <div class="course-meta">Instructor: Prof. Name · Fall 20XX</div>
+            </div>
+            <div class="course-card">
+              <div class="course-name">Research Methods</div>
+              <div class="course-meta">Instructor: Prof. Name · Spring 20XX</div>
+            </div>
+            <div class="course-card">
+              <div class="course-name">Advanced Seminar in [Topic]</div>
+              <div class="course-meta">Instructor: Prof. Name · Fall 20XX</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BLOG ============ -->
+    <section id="blog" class="section reveal" style="border-top:1px solid var(--line)">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Blog</p>
+          <h2>Notes from the lab &amp; field</h2>
+          <p class="section-intro">Occasional writing on research, methods, academic life, and whatever else I'm thinking about.</p>
+        </div>
+        <a class="button button-secondary" href="blog.html">All posts</a>
+      </div>
+      <div id="post-grid" class="post-grid"></div>
+    </section>
+
+    <!-- ============ CONTACT + CV ============ -->
+    <section id="cv" class="section contact-section reveal">
+      <div id="contact">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's talk fungi, cacao, and collaboration.</h2>
+        <p>For research collaborations, speaking, outreach, or questions about my work, email is the best way to reach me.</p>
+        <div class="contact-actions">
+          <a class="button" href="mailto:jjh374@cornell.edu">Email me</a>
+        </div>
+        <ul class="social-list">
+          <li><a href="https://github.com/JuliHard" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://scholar.google.com/citations?user=WgGlcoYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0006-2203-0958" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://www.inaturalist.org/people/julianna_harden" target="_blank" rel="noopener">iNaturalist</a></li>
+          <li><a href="https://bsky.app/profile/jharden.bsky.social" target="_blank" rel="noopener">Bluesky</a></li>
+          <li><a href="https://www.tiktok.com/@jlnnhrdn" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+      <div class="cv-card">
+        <p class="eyebrow">Download</p>
+        <h3>Curriculum Vitae</h3>
+        <p>My full CV, including education, research experience, presentations, and service. Last updated [Month Year].</p>
+        <div class="contact-actions" style="margin-top:20px">
+          <a class="button button-gold" href="cv.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="site-footer">
-    <p>© 2026 Julianna J. Harden · <a href="https://scholar.google.com/citations?user=WgGlcoYAAAAJ&hl=en" target="_blank">Google Scholar</a></p>
+    <span>© <span data-year>2026</span> Julianna J. Harden · Cornell University</span>
+    <div>
+      <a href="mailto:jjh374@cornell.edu">Email</a>
+      <a href="https://www.inaturalist.org/people/julianna_harden" target="_blank" rel="noopener">iNaturalist</a>
+      <a href="https://orcid.org/0009-0006-2203-0958" target="_blank" rel="noopener">ORCID</a>
+    </div>
   </footer>
-</div>
 
-  <!-- ── RESEARCH ───────────────────────────── -->
-  <div class="page" id="page-research">
-    <div class="eyebrow">In progress</div>
-    <h1 class="page-title">Research</h1>
-    <div class="g-rule-lg"></div>
-
-    <h2 class="section-title">Working Papers</h2>
-
-    <div class="paper-item">
-      <div class="paper-title">Working Paper Title One</div>
-      <div class="paper-status">Under review</div>
-      <div class="paper-abstract">A brief abstract describing this paper's argument, data, and contribution (2–3 sentences). Summarize the core question, method, and findings in a way accessible to a broad audience.</div>
-      <div class="pub-links" style="margin-top:0.6rem;">
-        <a class="tag" href="#">Draft</a>
-        <a class="tag" href="#">Slides</a>
-      </div>
-    </div>
-
-    <div class="paper-item">
-      <div class="paper-title">Working Paper Title Two</div>
-      <div class="paper-status">Draft available on request</div>
-      <div class="paper-abstract">A brief abstract for this project. You can include co-authors, data sources, and key findings here.</div>
-      <div class="pub-links" style="margin-top:0.6rem;">
-        <a class="tag" href="#">Draft</a>
-      </div>
-    </div>
-
-    <h2 class="section-title">Dissertation</h2>
-
-    <div class="paper-item">
-      <div class="paper-title">Dissertation Title Here</div>
-      <div class="paper-status">Committee: Chair Name, Member Name, Member Name</div>
-      <div class="paper-abstract">Overview of your dissertation project. Describe the three chapters and the overarching argument. You can also note funding sources or fieldwork sites here.</div>
-    </div>
-
-    <footer class="site-footer">
-      <p>© 2026 Julianna J. Harden</p>
-    </footer>
-  </div>
-
-  <!-- ── TEACHING ───────────────────────────── -->
-  <div class="page" id="page-teaching">
-    <div class="eyebrow">Courses</div>
-    <h1 class="page-title">Teaching</h1>
-    <div class="g-rule-lg"></div>
-
-    <p>I have served as instructor of record and teaching assistant for the following courses at [University]. Syllabi and course materials are available upon request.</p>
-
-    <h2 class="section-title">Instructor of Record</h2>
-    <div class="course-grid">
-      <div class="course-card">
-        <div class="course-name">Course Name Here</div>
-        <div class="course-meta">Undergraduate · Fall 20XX</div>
-      </div>
-      <div class="course-card">
-        <div class="course-name">Another Course Title</div>
-        <div class="course-meta">Graduate · Spring 20XX</div>
-      </div>
-    </div>
-
-    <h2 class="section-title">Teaching Assistant</h2>
-    <div class="course-grid">
-      <div class="course-card">
-        <div class="course-name">Introduction to [Your Field]</div>
-        <div class="course-meta">Instructor: Prof. Name · Fall 20XX</div>
-      </div>
-      <div class="course-card">
-        <div class="course-name">Research Methods</div>
-        <div class="course-meta">Instructor: Prof. Name · Spring 20XX</div>
-      </div>
-      <div class="course-card">
-        <div class="course-name">Advanced Seminar in [Topic]</div>
-        <div class="course-meta">Instructor: Prof. Name · Fall 20XX</div>
-      </div>
-    </div>
-
-    <footer class="site-footer">
-      <p>© 2026 Julianna J. Harden</p>
-    </footer>
-  </div>
-
-  <!-- ── BLOG ──────────────────────────────── -->
-  <div class="page" id="page-blog">
-
-    <!-- Blog index (shown by default) -->
-    <div id="blog-index">
-      <div class="eyebrow">Writing</div>
-      <h1 class="page-title">Blog</h1>
-      <div class="g-rule-lg"></div>
-      <p style="margin-bottom:1.5rem;">Occasional writing on research, methods, academic life, and whatever else I'm thinking about.</p>
-
-      <ul class="blog-list" id="blog-list">
-        <!-- Posts injected by JS -->
-      </ul>
-
-      <footer class="site-footer">
-        <p>© 2026 Julianna J. Harden</p>
-      </footer>
-    </div>
-
-    <!-- Single post view (hidden by default) -->
-    <div id="blog-post" style="display:none;">
-      <span class="post-back" id="post-back">← All posts</span>
-      <div class="eyebrow" id="post-eyebrow"></div>
-      <h1 class="page-title" id="post-title"></h1>
-      <div class="g-rule-lg"></div>
-      <div class="post-body" id="post-body"></div>
-      <footer class="site-footer" style="margin-top:3rem;">
-        <p>© 2026 Julianna J. Harden</p>
-      </footer>
-    </div>
-  </div>
-
-  <!-- ── RESOURCES ─────────────────────────── -->
-  <div class="page" id="page-resources">
-    <div class="eyebrow">Collected links</div>
-    <h1 class="page-title">Resources</h1>
-    <div class="g-rule-lg"></div>
-    <p style="margin-bottom:2rem;">A curated list of tools, readings, and references I find useful and return to often. Organized by topic.</p>
-
-    <div class="resource-section">
-      <h3>Methods &amp; Statistics</h3>
-      <ul class="resource-list">
-        <li class="resource-item">
-          <span class="resource-dot"></span>
-          <a class="resource-link" href="https://www.statlearning.com/" target="_blank">An Introduction to Statistical Learning</a>
-          <span class="resource-desc">Free textbook, James et al.</span>
-        </li>
-        <li class="resource-item">
-          <span class="resource-dot"></span>
-          <a class="resource-link" href="https://mixtape.scunning.com/" target="_blank">Causal Inference: The Mixtape</a>
-          <span class="resource-desc">Scott Cunningham, free online</span>
-        </li>
-        <li class="resource-item">
-          <span class="resource-dot"></span>
-          <a class="resource-link" href="#">Your Favorite Methods Resource</a>
-          <span class="resource-desc">Brief description</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="resource-section">
-      <h3>Writing &amp; Academic Craft</h3>
-      <ul class="resource-list">
-        <li class="resource-item">
-          <span class="resource-dot"></span>
-          <a class="resource-link" href="#">Resource Title</a>
-          <span class="resource-desc">Brief description</span>
-        </li>
-        <li class="resource-item">
-          <span class="resource-dot"></span>
-          <a class="resource-link" href="#">Resource Title</a>
-          <span class="resource-desc">Brief description</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="resource-section">
-      <h3>Data &amp; Code</h3>
-      <ul class="resource-list">
-        <li class="resource-item">
-          <span class="resource-dot"></span>
-          <a class="resource-link" href="https://r4ds.had.co.nz/" target="_blank">R for Data Science</a>
-          <span class="resource-desc">Wickham &amp; Grolemund, free online</span>
-        </li>
-        <li class="resource-item">
-          <span class="resource-dot"></span>
-          <a class="resource-link" href="#">Your Favorite Code Resource</a>
-          <span class="resource-desc">Brief description</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="resource-section">
-      <h3>For Graduate Students</h3>
-      <ul class="resource-list">
-        <li class="resource-item">
-          <span class="resource-dot"></span>
-          <a class="resource-link" href="#">Resource Title</a>
-          <span class="resource-desc">Brief description</span>
-        </li>
-        <li class="resource-item">
-          <span class="resource-dot"></span>
-          <a class="resource-link" href="#">Resource Title</a>
-          <span class="resource-desc">Brief description</span>
-        </li>
-      </ul>
-    </div>
-
-    <footer class="site-footer">
-      <p>© 2026 Julianna J. Harden</p>
-    </footer>
-  </div>
-
-  <!-- ── CV ────────────────────────────────── -->
-  <div class="page" id="page-cv">
-    <div class="eyebrow">Download</div>
-    <h1 class="page-title">Curriculum Vitae</h1>
-    <div class="g-rule-lg"></div>
-    <p>My full CV is available as a PDF. Last updated [Month Year].</p>
-    <a href="cv.pdf" class="btn btn-gold" target="_blank">Download CV (PDF)</a>
-
-    <footer class="site-footer" style="margin-top:3rem;">
-      <p>© 2026 Julianna J. Harden</p>
-    </footer>
-  </div>
-
-</main>
-
-<!-- ════════════════════════════════════
-     JAVASCRIPT — SPA ROUTER + BLOG DATA
-════════════════════════════════════ -->
-<script>
-
-  function renderPublications() {
-  const loading = document.getElementById('pub-loading');
-  const error   = document.getElementById('pub-error');
-  const list    = document.getElementById('pub-list');
-
-  if (typeof PUBLICATIONS === 'undefined') {
-    loading.style.display = 'none';
-    error.style.display   = 'block';
-    error.innerHTML = `<strong>publications.js not found.</strong><br>
-      Run <code>fetch_publications.py</code> to generate it, then commit
-      <code>publications.js</code> to your repo alongside <code>index.html</code>.<br><br>
-      Until then, <a href="https://scholar.google.com/citations?user=WgGlcoYAAAAJ&hl=en" target="_blank">
-      view publications on Google Scholar →</a>`;
-    return;
-  }
-
-  loading.style.display = 'none';
-  list.style.display    = 'block';
-
-  list.innerHTML = PUBLICATIONS.map(pub => {
-    const citedBadge = (pub.cited && pub.cited !== '0')
-      ? `<span class="tag">${pub.cited} citations</span>` : '';
-    const yearBadge = pub.year
-      ? `<span class="tag tag-gold">${pub.year}</span>` : '';
-    const link = pub.url
-      ? `<a class="tag tag-sage" href="${pub.url}" target="_blank">Scholar ↗</a>` : '';
-    return `
-      <li class="pub-item">
-        <div class="pub-title">${pub.title}</div>
-        <div class="pub-meta">${pub.authors}</div>
-        <div class="pub-venue">${pub.venue}</div>
-        <div class="pub-links">${yearBadge}${citedBadge}${link}</div>
-      </li>`;
-  }).join('');
-}
-  
-// ── Blog posts data ──────────────────────────────────────────
-// Add your own posts here. Each post has: id, date, title, tags, excerpt, body (HTML).
-const POSTS = [
-  {
-    id: 'post-1',
-    month: 'Jun',
-    day: '03',
-    year: '2026',
-    title: 'On Getting Started with Computational Methods',
-    tags: ['Methods', 'Grad School'],
-    excerpt: 'A reflection on the learning curve of computational social science and resources that helped me get started.',
-    body: `
-      <p>When I first started using computational methods in my research, I had no idea where to begin. This post is for anyone who feels the same way — a brief roadmap of how I got oriented and what I'd tell my earlier self.</p>
-      <h3>Start with the question, not the tool</h3>
-      <p>The biggest mistake I see (and made myself) is learning a method in the abstract, untethered to a real research question. Pick a project you care about and let the question drive your choice of method. The learning sticks so much better when there's a stake involved.</p>
-      <h3>Resources I keep returning to</h3>
-      <p>A few things that genuinely helped: <em>Text as Data</em> by Grimmer, Stewart & Roberts for text analysis; the Mixtape for causal inference; and the <em>R for Data Science</em> book for getting comfortable in R. All are freely available online.</p>
-      <p>The most important thing is to just start. Run something on real data, even if it's wrong. The errors teach you more than the documentation.</p>
-    `
-  },
-  {
-    id: 'post-2',
-    month: 'Mar',
-    day: '18',
-    year: '2026',
-    title: 'Notes from a Conference I Almost Didn\'t Attend',
-    tags: ['Academic Life'],
-    excerpt: 'Reflections on the unexpected value of going even when you feel like you have nothing ready to show.',
-    body: `
-      <p>I almost skipped this year's [Conference Name]. My paper wasn't finished, I felt underprepared, and the flight was expensive. I went anyway. Here's what I learned.</p>
-      <h3>Conferences are about people, not papers</h3>
-      <p>I presented a half-finished argument and got the most generative feedback I've received all year. The discussant pointed me toward two papers I hadn't read that changed how I think about one of my core mechanisms.</p>
-      <p>The hallway conversations, the dinners, the chance encounters — those are the real conference. The panels are almost secondary.</p>
-      <h3>Go anyway</h3>
-      <p>If you're a grad student on the fence: go. The paper doesn't need to be finished. You need to be in the room.</p>
-    `
-  },
-  {
-    id: 'post-3',
-    month: 'Jan',
-    day: '07',
-    year: '2026',
-    title: 'What I\'m Reading This Semester',
-    tags: ['Reading', 'Dissertation'],
-    excerpt: 'A running list of books and articles on my desk as I work through the second chapter of my dissertation.',
-    body: `
-      <p>Here's what's currently on my desk, sorted loosely by how central it is to my current chapter:</p>
-      <h3>Core reads</h3>
-      <p>[Book or article title] — This one is reshaping how I think about [concept]. I keep coming back to the third chapter.</p>
-      <p>[Book or article title] — Dense but worth it. The framework in chapter two maps almost directly onto my empirical context.</p>
-      <h3>Background reading</h3>
-      <p>[Book or article title] — Context-setting. Less directly relevant but I'm glad I read it.</p>
-      <p>I'll update this list as the semester goes on. Feel free to reach out if you're working on related questions — I'd love to compare notes.</p>
-    `
-  }
-];
-
-// ── Render blog list ─────────────────────────────────────────
-function renderBlogList() {
-  const list = document.getElementById('blog-list');
-  list.innerHTML = POSTS.map(p => `
-    <li class="blog-item" data-post-id="${p.id}">
-      <div class="blog-date">
-        <span class="blog-date-month">${p.month}</span>
-        <span class="blog-date-day">${p.day}</span>
-        <span class="blog-date-year">${p.year}</span>
-      </div>
-      <div>
-        <div class="blog-title">${p.title}</div>
-        <div class="blog-excerpt">${p.excerpt}</div>
-        <div class="blog-tags">
-          ${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}
-        </div>
-      </div>
-    </li>
-  `).join('');
-
-  list.querySelectorAll('.blog-item').forEach(el => {
-    el.addEventListener('click', () => openPost(el.dataset.postId));
-  });
-}
-
-// ── Open single post ─────────────────────────────────────────
-function openPost(id) {
-  const post = POSTS.find(p => p.id === id);
-  if (!post) return;
-  document.getElementById('post-eyebrow').textContent = post.tags.join(' · ');
-  document.getElementById('post-title').textContent   = post.title;
-  document.getElementById('post-body').innerHTML      = post.body;
-  document.getElementById('blog-index').style.display = 'none';
-  document.getElementById('blog-post').style.display  = 'block';
-  window.scrollTo(0, 0);
-  history.pushState({ page: 'blog', post: id }, '', `#blog/${id}`);
-}
-
-document.getElementById('post-back').addEventListener('click', () => {
-  document.getElementById('blog-post').style.display  = 'none';
-  document.getElementById('blog-index').style.display = 'block';
-  history.pushState({ page: 'blog' }, '', '#blog');
-});
-
-// ── SPA Router ───────────────────────────────────────────────
-const pages  = document.querySelectorAll('.page');
-const navLinks = document.querySelectorAll('.s-nav a[data-page]');
-
-function navigate(pageId, pushState = true) {
-  pages.forEach(p => p.classList.remove('active'));
-  navLinks.forEach(a => a.classList.remove('active'));
-
-  const target = document.getElementById('page-' + pageId);
-  if (!target) return;
-  target.classList.add('active');
-
-  const link = document.querySelector(`.s-nav a[data-page="${pageId}"]`);
-  if (link) link.classList.add('active');
-
-  if (pushState) history.pushState({ page: pageId }, '', '#' + pageId);
-  if (pageId === 'publications') renderPublications();
-
-  // Reset blog view when navigating to blog
-  if (pageId === 'blog') {
-    document.getElementById('blog-index').style.display = 'block';
-    document.getElementById('blog-post').style.display  = 'none';
-  }
-
-  window.scrollTo(0, 0);
-}
-
-navLinks.forEach(a => {
-  a.addEventListener('click', e => {
-    e.preventDefault();
-    navigate(a.dataset.page);
-  });
-});
-
-// Handle back/forward
-window.addEventListener('popstate', e => {
-  const state = e.state;
-  if (state?.page) navigate(state.page, false);
-});
-
-// On load, check hash
-(function init() {
-  renderBlogList();
-  const hash = location.hash.replace('#', '');
-  if (hash && document.getElementById('page-' + hash)) {
-    navigate(hash, false);
-  } else if (hash.startsWith('blog/')) {
-    navigate('blog', false);
-    openPost(hash.replace('blog/', ''));
-  } else {
-    navigate('about', false);
-  }
-})();
-</script>
-
+  <script src="js/config.js"></script>
+  <script src="publications.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/inaturalist.js"></script>
 </body>
 </html>
